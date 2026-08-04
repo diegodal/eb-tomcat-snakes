@@ -2,8 +2,8 @@ package com.snakes.model;
 import java.sql.*;
 import java.util.ArrayList;
 import java.lang.NullPointerException;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import com.fasterxml.jackson.core.*;
 import com.fasterxml.jackson.databind.*;
 import java.io.File;
@@ -15,7 +15,7 @@ public class Movie extends Media {
   private String _name = "null";
   private Integer _imdb = null;
   private boolean _snakes;
-  private static final Logger logger = LogManager.getLogger("snakes");
+  private static final Logger logger = LoggerFactory.getLogger("snakes");
   static JsonFactory factory = new JsonFactory();
 
   public Movie() {}
@@ -142,7 +142,7 @@ public class Movie extends Media {
     try {
       Statement create = con.createStatement();
       String insertRow1 = "INSERT INTO Movies (Name, IMDB, Snakes) VALUES ('"+name+"', '"+imdb+"', '"+snakes+"');";
-      logger.trace("adding movie with statement: "+ insertRow1);
+      logger.trace("adding movie with statement: {}", insertRow1);
       create.addBatch(insertRow1);
       create.executeBatch();
       create.close();
@@ -188,7 +188,7 @@ public class Movie extends Media {
         logger.info("adding movies to batch");
         for (Movie movie : movies) {
           String row = "INSERT INTO Movies (Name, IMDB, Snakes) VALUES ('" + movie.getName() + "', '"+ movie.getImdb() + "', '" + movie.getSnakesBool() + "');";
-          logger.info("- "+row);  
+          logger.info("- {}", row);  
           create.addBatch(row);
         }
         create.executeBatch();
